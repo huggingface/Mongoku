@@ -47,15 +47,15 @@ For older MongoDB versions (< 4.2) or AWS DocumentDB (< 5.0), use the `compat` t
 npm install -g mongoku@compat
 ```
 
-### Using the Docker HUB image
+### Using the Docker image
 
 ```bash
-docker run -d --name mongoku -p 3100:3100 huggingface/mongoku
+docker run -d --name mongoku -p 3100:3100 cr.hf.co/huggingface/mongoku
 
 # Run with customized default hosts
 docker run -d --name mongoku -p 3100:3100 \
   --env MONGOKU_DEFAULT_HOST="mongodb://user:password@myhost.com:8888" \
-  huggingface/mongoku
+  cr.hf.co/huggingface/mongoku
 ```
 
 #### Compatibility Docker Image
@@ -63,10 +63,10 @@ docker run -d --name mongoku -p 3100:3100 \
 For older MongoDB versions (< 4.2) or AWS DocumentDB (< 5.0), use the `compat` tag which includes an older driver:
 
 ```bash
-docker run -d --name mongoku -p 3100:3100 huggingface/mongoku:compat
+docker run -d --name mongoku -p 3100:3100 cr.hf.co/huggingface/mongoku:compat
 
 # Or use a specific version
-docker run -d --name mongoku -p 3100:3100 huggingface/mongoku:2.4.3-compat
+docker run -d --name mongoku -p 3100:3100 cr.hf.co/huggingface/mongoku:2.4.3-compat
 ```
 
 ## Local Development
