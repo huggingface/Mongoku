@@ -1,6 +1,6 @@
 {
 	"name": "mongoku",
-	"version": "2.11.5",
+	"version": "2.12.0",
 	"license": "MIT",
 	"author": "Anthony Moi <m.anthony.moi@gmail.com>",
 	"type": "module",
