@@ -1,5 +1,5 @@
 import JsonEncoder from "$lib/server/JsonEncoder";
-import { Binary, Decimal128, ObjectId } from "mongodb";
+import { Binary, Decimal128, Long, ObjectId } from "mongodb";
 import { describe, expect, it } from "vitest";
 
 describe("JsonEncoder", () => {
@@ -57,6 +57,16 @@ describe("JsonEncoder", () => {
 			expect(encoded).toEqual({
 				$type: "Decimal128",
 				$value: "123.456",
+			});
+		});
+
+		it("should encode Long", () => {
+			const long = Long.fromString("9007199254740993");
+			const encoded = JsonEncoder.encode(long);
+
+			expect(encoded).toEqual({
+				$type: "Long",
+				$value: "9007199254740993",
 			});
 		});
 
@@ -161,6 +171,17 @@ describe("JsonEncoder", () => {
 			expect(decoded.toString()).toBe("123.456");
 		});
 
+		it("should decode Long", () => {
+			const encoded = {
+				$type: "Long",
+				$value: "9007199254740993",
+			};
+			const decoded = JsonEncoder.decode(encoded);
+
+			expect(decoded).toBeInstanceOf(Long);
+			expect(decoded.toString()).toBe("9007199254740993");
+		});
+
 		it("should decode arrays", () => {
 			const encoded = [
 				{
@@ -258,6 +279,14 @@ describe("JsonEncoder", () => {
 			const roundTrip = JsonEncoder.decode(JsonEncoder.encode(original));
 
 			expect(roundTrip).toBeInstanceOf(Decimal128);
+			expect(roundTrip.toString()).toBe(original.toString());
+		});
+
+		it("should correctly round-trip Long", () => {
+			const original = Long.fromString("9007199254740993");
+			const roundTrip = JsonEncoder.decode(JsonEncoder.encode(original));
+
+			expect(roundTrip).toBeInstanceOf(Long);
 			expect(roundTrip.toString()).toBe(original.toString());
 		});
 

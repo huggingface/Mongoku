@@ -1,4 +1,4 @@
-import { Binary, Decimal128, ObjectId } from "mongodb";
+import { Binary, Decimal128, Long, ObjectId } from "mongodb";
 
 export default class JsonEncoder {
 	// eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -38,6 +38,12 @@ export default class JsonEncoder {
 				$value: obj.toString(),
 			};
 		}
+		if (obj instanceof Long) {
+			return {
+				$type: "Long",
+				$value: obj.toString(),
+			};
+		}
 		if (Array.isArray(obj)) {
 			return [...obj.map(JsonEncoder.encode)];
 		}
@@ -66,6 +72,9 @@ export default class JsonEncoder {
 		}
 		if (obj && obj.$type === "Decimal128") {
 			return Decimal128.fromString(obj.$value);
+		}
+		if (obj && obj.$type === "Long") {
+			return Long.fromString(obj.$value);
 		}
 		if (Array.isArray(obj)) {
 			return [...obj.map(JsonEncoder.decode)];
