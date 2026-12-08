@@ -1,5 +1,5 @@
 import JsonEncoder from "$lib/server/JsonEncoder";
-import { Binary, Decimal128, Long, ObjectId } from "mongodb";
+import { Binary, Decimal128, Long, ObjectId, Timestamp } from "mongodb";
 import { describe, expect, it } from "vitest";
 
 describe("JsonEncoder", () => {
@@ -68,6 +68,13 @@ describe("JsonEncoder", () => {
 				$type: "Long",
 				$value: "9007199254740993",
 			});
+		});
+
+		it("should not encode Timestamp as Long", () => {
+			const ts = new Timestamp({ t: 1700000000, i: 1 });
+			const encoded = JsonEncoder.encode(ts);
+
+			expect(encoded).toBeInstanceOf(Timestamp);
 		});
 
 		it("should encode arrays", () => {
