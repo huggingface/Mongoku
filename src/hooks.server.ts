@@ -1,5 +1,6 @@
 import { base } from "$app/paths";
 import { env } from "$env/dynamic/private";
+import { isBasicAuthValid } from "$lib/server/basicAuth";
 import { contextStore } from "$lib/server/contextStore";
 import { logger } from "$lib/server/logger";
 import { getOAuthConfig, verifySession } from "$lib/server/oauth";
@@ -51,12 +52,7 @@ export const handle: Handle = async ({ event, resolve }) => {
 				event.locals.user = { sub: session.sub, name: session.name, email: session.email };
 			}
 		} else if (authBasic) {
-			const [username, password] = authBasic.split(":");
-			const basicAuth = event.request.headers.get("Authorization");
-			if (
-				!basicAuth?.toLowerCase().startsWith("basic ") ||
-				basicAuth.slice("basic ".length) !== Buffer.from(`${username}:${password}`).toString("base64")
-			) {
+			if (!isBasicAuthValid(event.request.headers.get("Authorization"), authBasic)) {
 				logger.logRequest(401, performance.now() - startTime);
 
 				return new Response("Unauthorized", {
